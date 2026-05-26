@@ -1,0 +1,33 @@
+server:
+  port: 8811
+
+spring:
+  application:
+    name: stocks
+  mvc:
+    favicon:
+      enabled: false
+
+  redis:
+    host: ${REDIS_HOST:localhost}
+    port: ${REDIS_PORT:6379}
+    password: ${REDIS_PASSWORD:}
+    database: 0
+    timeout: 3000ms
+    lettuce:
+      pool:
+        max-active: 8
+        max-idle: 8
+        min-idle: 0
+        max-wait: -1ms
+
+gemini:
+  api-key: ${GEMINI_API_KEY:sk-6GIOmxsEj0g727KbZdZy3YXmEQk5ZL4DnQoj3iCGibxb6HFO}
+  model: gemini-1.5-flash
+  api-url: https://generativelanguage.googleapis.com/v1beta/models
+
+
+deepseek:
+  api-key: ${DEEPSEEK_API_KEY:sk-5a22203c3c8341f7a85ccbae24c4a905}
+  model: deepseek-chat
+  api-url: https://api.deepseek.com/v1/chat/completions
